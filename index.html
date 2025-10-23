@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sliding Demo</title>
+    <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+    <header>
+        <label id="L1">Sliding-Slide 1</label>
+    </header>
+    <section>
+        <div class="slides" id="slides">
+            <div class="slide s1"></div>
+            <div class="slide s2"></div>
+            <div class="slide s3"></div>
+            <div class="slide s4"></div>
+        </div>
+    </section>
+    <footer>Designed by VARSHA_KAKARLAPUDI</footer>
+</body>
+<script>
+    let slideIndex=1, slideCount=4;
+    function autoSlide(){
+        let nextSlide = (slideIndex++) % slideCount;
+        document.getElementById("slides").style.transform = `translateX(-${nextSlide * 100}%)`;
+        document.getElementById("L1").innerHTML = `Sliding-Slide ${nextSlide + 1}`;
+    }
+    window.onload = function(){
+        setInterval(autoSlide, 3000);
+    }
+</script>
+</html>
